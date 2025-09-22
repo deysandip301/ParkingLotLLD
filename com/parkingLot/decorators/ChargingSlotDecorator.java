@@ -3,7 +3,7 @@ package com.parkinglot.decorators;
 import com.parkinglot.models.slots.ParkingSlot;
 
 public class ChargingSlotDecorator extends AddOnDecorator {
-    private static final double CHARGING_RATE = 15.0; // Additional hourly rate for EV charging
+    private static final double CHARGING_RATE = 15.0;
 
     public ChargingSlotDecorator(ParkingSlot slot) {
         super(slot);

@@ -14,8 +14,6 @@ public abstract class AddOnDecorator extends ParkingSlot {
     }
 
     private static Map<Gate, Integer> getDistancesFromSlot(ParkingSlot slot) {
-        // This is a workaround since we can't access the private distances field
-        // In practice, this might be implemented differently
         return Map.of();
     }
 
