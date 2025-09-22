@@ -59,31 +59,12 @@ public class Main {
 
         System.out.println("\nBilling & Exit Simulation");
         
-        try {
-            Thread.sleep(1000);
-        } catch (InterruptedException e) {
-            e.printStackTrace();
-        }
+        simulateParking();
         
-        if (bikeTicket != null) {
-            Bill bikeBill = parkingLot.processExit(bikeTicket);
-            System.out.println("Bike Bill: " + bikeBill);
-        }
-
-        if (carTicket1 != null) {
-            Bill carBill1 = parkingLot.processExit(carTicket1);
-            System.out.println("Car1 Bill: " + carBill1);
-        }
-
-        if (carTicket2 != null) {
-            Bill carBill2 = parkingLot.processExit(carTicket2);
-            System.out.println("Car2 Bill: " + carBill2);
-        }
-
-        if (truckTicket != null) {
-            Bill truckBill = parkingLot.processExit(truckTicket);
-            System.out.println("Truck Bill: " + truckBill);
-        }
+        processExit(parkingLot, bikeTicket, "Bike");
+        processExit(parkingLot, carTicket1, "Car1");
+        processExit(parkingLot, carTicket2, "Car2");
+        processExit(parkingLot, truckTicket, "Truck");
 
         System.out.println("\nRe-entry Test");
 
@@ -91,5 +72,32 @@ public class Main {
         Ticket carTicket3 = parkingLot.assignSlotWithTicket(car3, gate1);
 
         System.out.println("\nDemo Complete");
+    }
+    
+    private static void simulateParking() {
+        try {
+            System.out.println("Simulating parking time...");
+            Thread.sleep(1000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+            System.err.println("Parking simulation interrupted: " + e.getMessage());
+        }
+    }
+    
+    private static void processExit(ParkingLot parkingLot, Ticket ticket, String vehicleType) {
+        try {
+            if (ticket != null) {
+                Bill bill = parkingLot.processExit(ticket);
+                if (bill != null) {
+                    System.out.println(vehicleType + " Bill: " + bill);
+                } else {
+                    System.err.println("Failed to generate bill for " + vehicleType);
+                }
+            } else {
+                System.err.println("No ticket found for " + vehicleType);
+            }
+        } catch (Exception e) {
+            System.err.println("Error processing exit for " + vehicleType + ": " + e.getMessage());
+        }
     }
 }
